@@ -15,7 +15,7 @@ const PORTFOLIO = {
     "title": "국내 주식 전략",
     "subtitle": "업종 내 순위 모멘텀·업종당 최대 2종목",
     "period": "2016.01.04 – 2026.11.19",
-    "benchmark": "KOSPI200",
+    "benchmark": "KOSPI200 TR",
     "image": "assets/kr_stock_case.png",
     "overview": "KOSPI 보통주 중 전월 평균 시가총액 상위 100개를 대상으로 같은 업종 내부에서 주가 움직임의 상대 순위를 계산해 상위 5개를 선정하는 전략 실험. 업종당 최대 2개까지 편입하고 월별로 동일비중 재조정.",
     "strategy": [
@@ -25,7 +25,7 @@ const PORTFOLIO = {
       ],
       [
         "가격 데이터",
-        "KRX 정규장 종가·KRX 기준가 수정계수 반영, 상장폐지 종목 포함"
+        "KRX 정규장 종가·KRX 기준가 수정계수 반영, 현금배당 재투자 총수익 가격, 상장폐지 종목 포함"
       ],
       [
         "순위 신호",
@@ -55,23 +55,23 @@ const PORTFOLIO = {
     "metrics": [
       [
         "연평균 수익률(CAGR)",
-        "32.73%",
-        "12.28%"
+        "35.37%",
+        "14.66%"
       ],
       [
         "최대낙폭(MDD)",
-        "-54.52%",
-        "-47.82%"
+        "-52.26%",
+        "-47.35%"
       ],
       [
         "연환산 변동성",
-        "30.50%",
+        "30.49%",
         "25.65%"
       ],
       [
         "샤프 비율",
-        "1.01",
-        "0.50"
+        "1.08",
+        "0.58"
       ],
       [
         "정보비율(IR)",
@@ -86,23 +86,23 @@ const PORTFOLIO = {
       ],
       [
         "SPA",
-        "p=0.0272 (5,000회 재표집)"
+        "p=0.0278 (5,000회 재표집)"
       ],
       [
         "PBO",
-        "15.08%"
+        "13.89%"
       ],
       [
         "Walk-Forward (rolling)",
-        "CAGR 20.19% · 최대낙폭 -64.55%"
+        "CAGR 22.03% · 최대낙폭 -63.50%"
       ],
       [
         "Walk-Forward (expanding)",
-        "CAGR 21.94% · 최대낙폭 -58.86%"
+        "CAGR 24.01% · 최대낙폭 -57.64%"
       ],
       [
         "Walk-Forward 벤치마크",
-        "동일 평가기간 KOSPI200 CAGR 8.77% · 최대낙폭 -41.05%"
+        "동일 평가기간 KOSPI200 TR CAGR 11.19% · 최대낙폭 -38.20%"
       ],
       [
         "OOS 평가기간",
@@ -413,7 +413,7 @@ const PORTFOLIO = {
       visuals:[
         {title:'시스템 아키텍처',description:'데이터 준비, 투자전략 계산, 성과 검증, 주문·계좌 관리 기능의 전체 구성도',src:'https://raw.githubusercontent.com/Choe-Useong/quant-trading-system/main/notes/assets/system_architecture.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/system_architecture.png',kind:'architecture',altSteps:['데이터 수집·캐시','전략 신호·선정','목표 비중 계산','검증 및 주문 관리']},
         {title:'백테스트 작업 흐름',description:'AI 에이전트가 설정 작성, 시뮬레이션, 검증, 결과 점검을 수행하는 순서와 각 단계에서 사용하는 시스템 기능. 설정 작성은 사용자 승인 후 진행하고, 운영 반영 여부는 사용자가 결정',src:'https://raw.githubusercontent.com/Choe-Useong/quant-trading-system/main/notes/assets/system_request_flow.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/system_request_flow.png',kind:'architecture',layout:'flow',altSteps:['작업 전 확인','설정 작성·승인','시뮬레이션 실행','검증 실행','결과 점검']},
-        {title:'국내 주식 백테스트 사례',description:'2016.01~2026.11 업종 내 순위 모멘텀 전략의 전체 기간 CAGR 32.73%(KOSPI200 12.28%), 최대낙폭 -54.52%. Walk-Forward CAGR은 rolling 20.19%, expanding 21.94%(동일 평가기간 KOSPI200 8.77%).',src:'assets/kr_stock_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/kr_stock_case.png',reportId:'kr',kind:'chart',altMetrics:[['전략 CAGR','32.73%'],['KOSPI200 CAGR','12.28%'],['WF rolling','20.19%'],['WF expanding','21.94%']]},
+        {title:'국내 주식 백테스트 사례',description:'2016.01~2026.11 업종 내 순위 모멘텀 전략의 배당 포함 전체 기간 CAGR 35.37%(KOSPI200 TR 14.66%), 최대낙폭 -52.26%. Walk-Forward CAGR은 rolling 22.03%, expanding 24.01%(동일 평가기간 KOSPI200 TR 11.19%).',src:'assets/kr_stock_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/kr_stock_case.png',reportId:'kr',kind:'chart',altMetrics:[['전략 CAGR','35.37%'],['KOSPI200 TR CAGR','14.66%'],['WF rolling','22.03%'],['WF expanding','24.01%']]},
         {title:'미국 ETF 백테스트 사례',description:'2012.05~2026.05 미국 1배 ETF 17개를 대상으로 한 전략의 전체 기간 CAGR 21.50%(원화 환산 SPY 17.08%), 최대낙폭 -21.82%. Walk-Forward OOS CAGR은 Rolling 23.84%, Expanding 19.10%(동일 평가기간 SPY 17.21%).',src:'assets/us_etf_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/us_etf_case.png',reportId:'us',kind:'chart',altMetrics:[['전략 CAGR','21.50%'],['SPY CAGR','17.08%'],['WF Rolling','23.84%'],['WF Expanding','19.10%']]},
         {title:'BTC 현물 백테스트 사례',description:'2019.09~2026.10 과거 분석의 연평균 수익률 80.03%(BTC 보유 38.90%). Walk-Forward OOS CAGR은 Rolling 35.53%, Expanding 40.72%(동일 평가기간 BTC 보유 17.47%).',src:'assets/btc_spot_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/btc_spot_case.png',reportId:'btc',kind:'chart',altMetrics:[['전략 CAGR','80.03%'],['BTC 보유 CAGR','38.90%'],['WF Rolling','35.53%'],['WF Expanding','40.72%']]},
         {title:'알트코인 선물 롱·숏 백테스트 사례',description:'2020.01~2026.10, 거래대금과 최근 수익률을 기준으로 나눈 9개 그룹의 롱·숏 72개 조합을 비교. 누적수익률 1위 조합의 CAGR 40.88%, 최대낙폭 -35.05%. 비교 기준 BTC 보유 CAGR 42.55%.',src:'assets/alt_futures_case_preview.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/alt_futures_case_preview.png',reportId:'futures',kind:'chart',altMetrics:[['사례 CAGR','40.88%'],['BTC 보유 CAGR','42.55%'],['최대낙폭','-35.05%'],['비교 조합','72개']]}
