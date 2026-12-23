@@ -265,6 +265,7 @@
 .report-metrics tbody tr:last-child th,.report-metrics tbody tr:last-child td{border-bottom:none}
 .report-footnote{margin:10px 0 0;font-size:11px;color:#8595a1;line-height:1.7}
 .report-interpretation{margin:17px 0 0;padding:18px 20px;border-left:3px solid #769cb7;background:#f3f7fa;color:#496378;font-size:13px;line-height:1.9;word-break:keep-all}
+.report-interpretation li{margin-left:16px}
 .report-end-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin:20px 0 6px}
 .report-end-links a{font-size:12px;font-weight:700;color:#2f638a;border-bottom:1px solid #b5cede}
 @media(max-width:700px){
