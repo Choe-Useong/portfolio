@@ -1,14 +1,6 @@
 'use strict';
 // 역량기술서 v2.1에서 확인되는 내용만 정리. 세부 성과는 제공된 GitHub 보고서 기준.
-const INVESTMENT_REPORT = {
-  title:'투자전략 연구 보고서',
-  description:'국내 주식·미국 ETF·암호화폐 전략의 기간별 성과, 수익 집중도, 손실 회복기간 및 위험 필터 분석',
-  label:'연구 보고서 PDF',
-  url:'papers/investment_strategy_report.pdf',
-  pages:12
-};
 const PORTFOLIO = {
-  investmentReport:INVESTMENT_REPORT,
   quantReports: [
   {
     "id": "kr",
@@ -443,7 +435,7 @@ const PORTFOLIO = {
         ['가상자산 현물','가격 · 거래량','VectorBT','업비트'],
         ['가상자산 선물','가격 · 거래량 · 펀딩비','Numba · Freqtrade','바이낸스']
       ]},
-      moreLinks:[{label:'전체 기능 목록',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md'},{label:INVESTMENT_REPORT.label,url:INVESTMENT_REPORT.url},{label:'AI 협업 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/ai_collaboration.md'}]
+      moreLinks:[{label:'전체 기능 목록',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md'},{label:'AI 협업 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/ai_collaboration.md'}]
 
     },
     {
