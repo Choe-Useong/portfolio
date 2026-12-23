@@ -402,28 +402,48 @@ const PORTFOLIO = {
   projects: [
     {
       id:'quant', featured:true, title:'퀀트 리서치·자동매매 시스템', short:'정량 투자전략 연구·백테스트 검증 및 주문 자동화 기능 구현', date:'2026.03 — 현재', affiliation:'개인 프로젝트',
-      intro:'국내외 주식·ETF와 가상자산을 대상으로 정량 투자전략을 연구하고, 백테스트·통계적 검증부터 주문 실행과 계좌 관리까지 구현',
-      skills:['Python','금융 데이터 처리','백테스트','통계적 검증','투자전략 구현','주문·계좌 관리'],
-      links:[{label:'GitHub 저장소',url:'https://github.com/Choe-Useong/quant-trading-system'},{label:'백테스트·검증 보고서',url:'#/projects/quant/reports'},{label:'AI 협업 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/ai_collaboration.md'}],
-      architecture:{title:'시스템 구성',src:'assets/system_architecture.png'},
+      intro:'데이터 수집부터 전략 계산, 백테스트, 실제 주문까지 하나로 이은 개인 투자 시스템',
+      skills:['Python','금융 데이터 처리','백테스트','통계적 검증','투자전략 구현','주문·계좌 관리','AI 코딩 에이전트 활용'],
+      links:[{label:'GitHub 저장소',url:'https://github.com/Choe-Useong/quant-trading-system'},{label:'백테스트·검증 보고서',url:'#/projects/quant/reports'}],
+      keyPoint:'백테스트에 쓴 설정과 계산 코드를 실제 주문에도 그대로 사용',
+      architecture:{title:'시스템 구성',src:'assets/system_architecture.png?v=20261224'},
       cases:[
-        {market:'국내 주식',title:'업종 내 순위 모멘텀',rows:[['대상','KOSPI 시가총액 상위 100개'],['비교','16개 조합 · KOSPI200 TR'],['검증','Walk-Forward · SPA · PBO']],url:'#/projects/quant/report/kr'},
-        {market:'미국 ETF',title:'상대·절대 모멘텀',rows:[['대상','1배 ETF 17개'],['비교','36개 조합 · 원화 환산 SPY'],['검증','Walk-Forward · SPA · PBO']],url:'#/projects/quant/report/us'},
-        {market:'BTC 현물',title:'이동평균·변동성 조건',rows:[['대상','KRW-BTC'],['비교','27개 조합 · BTC 보유'],['검증','Walk-Forward · SPA · PBO']],url:'#/projects/quant/report/btc'},
-        {market:'알트코인 선물',title:'거래대금·수익률 그룹 롱·숏',rows:[['대상','USDT 무기한 선물'],['비교','72개 조합 · BTC 보유'],['검증','조합 비교만 수행']],url:'#/projects/quant/report/futures'}
+        {market:'국내 주식',title:'업종 내 순위 모멘텀',text:'같은 업종 안에서 순위가 높은 종목을 매월 다시 선정',url:'#/projects/quant/report/kr'},
+        {market:'미국 ETF',title:'상대·절대 모멘텀',text:'ETF 17개 중 순위와 추세 조건을 통과한 최대 2개에 투자',url:'#/projects/quant/report/us'},
+        {market:'BTC 현물',title:'이동평균·변동성 조건',text:'단기 평균이 장기 평균보다 높고 변동성이 기준 이하일 때만 보유',url:'#/projects/quant/report/btc'},
+        {market:'알트코인 선물',title:'거래대금·수익률 그룹 롱·숏',text:'두 기준으로 나눈 그룹을 짝지어 72개 조합 비교',url:'#/projects/quant/report/futures'}
       ],
-      workflow:{title:'백테스트 작업 흐름',description:'사용자가 요청하고 승인하면 AI 에이전트가 시스템을 실행해 결과를 점검·보고',src:'assets/system_request_flow.png'},
-      moreLinks:[{label:'기능 목록',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md'},{label:'시스템 사용·운영 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/system_operations.md'},{label:'데이터 편향과 미래 정보 처리',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/data_bias_and_lookahead.md'},{label:INVESTMENT_REPORT.label,url:INVESTMENT_REPORT.url}],
-      processTitle:'처리 과정',
-      processSummary:'데이터 수집부터 주문까지',
-      processSteps:[
-        ['API로 데이터 수집','국내·미국 주식과 ETF, 가상자산, 환율 등 여러 제공처의 가격·거래 자료 수집'],
-        ['원천 데이터 저장','수집한 자료를 원본 기준으로 보관하고, 연구와 실거래에서 함께 쓸 데이터 구성'],
-        ['정제·검증','시장별 자료 형식과 기준을 정리하고, 전략 계산에 사용할 데이터 점검'],
-        ['전략 설계·계산','종목 선정 기준·매매 신호·위험 필터를 조합해 목표 투자 비중 산출'],
-        ['백테스트·검증','과거 수익률·손실폭 분석과 기간 분리 검증, 통계적 방법으로 과최적화 가능성 점검'],
-        ['주문·계좌 관리','실제 보유량과 목표 비중을 비교해 주문 계획, 체결 확인 및 계좌 상태 기록']
-      ]
+      parts:[
+        {title:'데이터',summary:'여러 곳의 자료를 모아 같은 형식으로 정리',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md#1-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%88%98%EC%A7%91%EA%B3%BC-%EC%A4%80%EB%B9%84',items:[
+          ['수집','국내외 주식·ETF, 가상자산의 가격과 거래량, 국내 기업 재무, 환율·금리'],
+          ['시점','재무는 원공시와 정정공시 모두 접수 다음 날부터 각 공시의 값으로 반영'],
+          ['수정주가','국내 주식은 KRX 종가와 기준가로 직접 계산'],
+          ['상장폐지','국내 주식은 상장폐지된 종목도 포함']
+        ]},
+        {title:'전략 계산',summary:'설정 파일에 적은 규칙을 목표 비중으로 변환',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/system_operations.md#21-%EC%84%A4%EC%A0%95-%ED%8C%8C%EC%9D%BC',items:[
+          ['계산 순서','지표 계산 → 종목 선정 → 비중 결정'],
+          ['설정 파일','지표, 선정 조건, 비중, 비용, 시험할 조합을 파일 하나에 작성']
+        ]},
+        {title:'백테스트·검증',summary:'과거 데이터로 시험하고, 좋은 결과가 운인지 확인',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/system_operations.md#23-%EA%B2%B0%EA%B3%BC%EB%AC%BC%EA%B3%BC-%EA%B2%80%EC%A6%9D',items:[
+          ['엔진','현물은 VectorBT, 선물은 자체 Numba 엔진'],
+          ['비용','수수료와 체결 가격 차이 반영. 선물은 펀딩비와 강제청산까지 계산'],
+          ['검증','기간을 나눠 다시 시험(Walk-Forward), 과최적화 확률(PBO), 통계 검정(SPA)']
+        ]},
+        {title:'자동매매',summary:'정해진 시각에 목표 비중과 계좌를 비교해 주문',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/system_operations.md#3-%EC%9A%B4%EC%98%81-%EB%B0%A9%EC%8B%9D',items:[
+          ['실행 주기','가상자산은 매시간, ETF는 하루 한 번'],
+          ['실행 순서','잔고 조회 → 주문 계획 → 매도·체결 확인 → 매수·체결 확인 → 기록'],
+          ['중복 방지','처리 중인 주문이 있으면 새 주문 전에 그 주문부터 확인'],
+          ['알림','실행 결과와 오류를 텔레그램으로 전송']
+        ]}
+      ],
+      coverage:{title:'시장별 지원 범위',head:['시장','데이터','백테스트','주문 연결'],rows:[
+        ['국내 주식','가격 · 재무 · 업종','VectorBT','한국투자증권'],
+        ['국내 ETF','가격 · 분배금','VectorBT','한국투자증권'],
+        ['미국 ETF','가격 · 환율','VectorBT','한국투자증권'],
+        ['가상자산 현물','가격 · 거래량','VectorBT','업비트'],
+        ['가상자산 선물','가격 · 거래량 · 펀딩비','Numba · Freqtrade','바이낸스']
+      ]},
+      moreLinks:[{label:'전체 기능 목록',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md'},{label:INVESTMENT_REPORT.label,url:INVESTMENT_REPORT.url},{label:'AI 협업 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/ai_collaboration.md'}]
 
     },
     {
