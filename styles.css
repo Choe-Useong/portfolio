@@ -297,3 +297,19 @@
 
 /* backtest workflow diagram: tall image, capped height */
 .visual-card--flow .visual-image--architecture img{width:auto;max-width:100%;max-height:900px;margin:0 auto}
+
+.system-section{margin-top:46px}
+.system-section>h2{font-size:21px;margin:0 0 7px;font-weight:700;letter-spacing:-.045em}
+.system-section>p{font-size:13px;color:#667b89;margin:0 0 19px;line-height:1.75}
+.system-section>.overline{margin-bottom:10px}
+.case-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.case-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;color:inherit;text-decoration:none;transition:border-color .15s}
+.case-card:hover,.case-card:focus-visible{border-color:#5b8db8}
+.case-market{font-size:12px;font-weight:700;color:#315e88}
+.case-card h3{font-size:16px;line-height:1.45;margin:6px 0 14px;word-break:keep-all}
+.case-card dl{margin:0 0 18px;display:grid;gap:9px}
+.case-card dl>div{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:12px;line-height:1.6}
+.case-card dt{color:#667b89}.case-card dd{margin:0;word-break:keep-all}
+.case-more{margin-top:auto;font-size:12px;font-weight:700;color:#315e88}
+@media(max-width:1000px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.case-grid{grid-template-columns:1fr}}

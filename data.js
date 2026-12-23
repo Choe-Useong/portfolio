@@ -109,7 +109,7 @@ const PORTFOLIO = {
         "2018.01.04 – 2026.01.02"
       ]
     ],
-    "interpretation": "전체 기간 고정 전략과 Walk-Forward는 평가기간과 후보 선택 방식이 다름. 국내 주식의 전체 기간·Walk-Forward CAGR은 모두 일봉 연 252개 수익률 관측치 기준으로 계산했으며, Walk-Forward OOS는 초기자금과 각 구간 첫날 진입 비용을 반영함. 전체 기간 CAGR은 KOSPI200보다 20.45%p 높았지만 최대낙폭은 6.70%p 컸음. 특정 종목에 대한 수익 기여 집중도도 함께 고려할 필요가 있음(SK스퀘어·SK하이닉스·효성중공업 순손익 65.5%). 샤프 비율은 원화 CD 91일물 금리를 뺀 초과수익 기준. 후보군은 다른 접근법을 비교한 뒤 구성했으므로 검증 수치를 무조건적인 미래 성과의 증거로 해석할 수 없음.",
+    "interpretation": "전체 기간 고정 전략과 Walk-Forward는 평가기간과 후보 선택 방식이 다름. 국내 주식의 전체 기간·Walk-Forward CAGR은 모두 일봉 연 252개 수익률 관측치 기준으로 계산했으며, Walk-Forward OOS는 초기자금과 각 구간 첫날 진입 비용을 반영함. 전체 기간 CAGR은 KOSPI200보다 20.45%p 높았지만 최대낙폭은 6.70%p 컸음. 특정 종목에 대한 수익 기여 집중도도 함께 고려할 필요가 있음(SK스퀘어·SK하이닉스·효성중공업 순손익 64.4%). 샤프 비율은 원화 CD 91일물 금리를 뺀 초과수익 기준. 후보군은 다른 접근법을 비교한 뒤 구성했으므로 검증 수치를 무조건적인 미래 성과의 증거로 해석할 수 없음.",
     "sourceAnchor": "strategy-kr-stock"
   },
   {
@@ -403,23 +403,19 @@ const PORTFOLIO = {
     {
       id:'quant', featured:true, title:'퀀트 리서치·자동매매 시스템', short:'정량 투자전략 연구·백테스트 검증 및 주문 자동화 기능 구현', date:'2026.03 — 현재', affiliation:'개인 프로젝트',
       intro:'국내외 주식·ETF와 가상자산을 대상으로 정량 투자전략을 연구하고, 백테스트·통계적 검증부터 주문 실행과 계좌 관리까지 구현',
-      cards:[
-        {heading:'목적', items:[['정량 투자전략 연구','데이터와 매매 규칙을 활용해 종목 선정·투자 비중을 결정하는 전략 연구'],['백테스트·통계적 검증','과거 시장 데이터로 전략의 수익과 위험을 분석하고 과최적화 가능성 점검'],['자동매매 시스템 구축','전략의 목표 투자 비중을 주문 계획과 체결·계좌 관리로 연결']]},
-        {heading:'수행 내용', items:[['전략 엔진 구현','매매 신호·필터·종목 선정·투자 비중 규칙을 조합할 수 있도록 구현'],['성과·안정성 검증','과거 수익률과 최대 손실폭 분석, 기간을 나눈 재검증 및 통계적 검증'],['시장별 전략 실험','국내 주식·미국 ETF·BTC 현물 전략 검증 및 알트코인 선물 롱·숏 조합의 위험·거래비용 비교'],['주문·계좌 관리','목표 비중과 보유량을 비교해 주문 수량 계산, 주문 제출·체결 확인·상태 기록']]},
-        {heading:'구현 결과', items:[['전략 연구·백테스트 환경','종목 선정·비중 계산부터 여러 조건의 백테스트와 성과 비교까지 수행하는 시스템 구축'],['통계적 검증 기능','Walk-Forward·PBO·SPA·StepM 검증과 분석 결과 저장·조회 기능 구현'],['자동매매 운영 기능','주문 계획·제출, 체결 확인, 계좌 상태 기록, 중복 주문 방지 및 알림 기능 구현']]}
-      ],
       skills:['Python','금융 데이터 처리','백테스트','통계적 검증','투자전략 구현','주문·계좌 관리'],
-      links:[{label:'GitHub 저장소',url:'https://github.com/Choe-Useong/quant-trading-system'},{label:'기능 목록',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md'},{label:'시스템 사용·운영 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/system_operations.md'},{label:'AI 협업 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/ai_collaboration.md'},{label:'데이터 편향과 미래 정보 처리',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/data_bias_and_lookahead.md'},{label:'백테스트·검증 보고서',url:'#/projects/quant/reports'},{label:INVESTMENT_REPORT.label,url:INVESTMENT_REPORT.url}],
-      visuals:[
-        {title:'시스템 아키텍처',description:'데이터 준비, 투자전략 계산, 성과 검증, 주문·계좌 관리 기능의 전체 구성도',src:'https://raw.githubusercontent.com/Choe-Useong/quant-trading-system/main/notes/assets/system_architecture.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/system_architecture.png',kind:'architecture',altSteps:['데이터 수집·캐시','전략 신호·선정','목표 비중 계산','검증 및 주문 관리']},
-        {title:'백테스트 작업 흐름',description:'AI 에이전트가 설정 작성, 시뮬레이션, 검증, 결과 점검을 수행하는 순서와 각 단계에서 사용하는 시스템 기능. 설정 작성은 사용자 승인 후 진행하고, 운영 반영 여부는 사용자가 결정',src:'https://raw.githubusercontent.com/Choe-Useong/quant-trading-system/main/notes/assets/system_request_flow.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/system_request_flow.png',kind:'architecture',layout:'flow',altSteps:['작업 전 확인','설정 작성·승인','시뮬레이션 실행','검증 실행','결과 점검']},
-        {title:'국내 주식 백테스트 사례',description:'2016.01~2026.11 업종 내 순위 모멘텀 전략의 배당 포함 전체 기간 CAGR 35.37%(KOSPI200 TR 14.66%), 최대낙폭 -52.26%. Walk-Forward CAGR은 rolling 22.03%, expanding 24.01%(동일 평가기간 KOSPI200 TR 11.19%).',src:'assets/kr_stock_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/kr_stock_case.png',reportId:'kr',kind:'chart',altMetrics:[['전략 CAGR','35.37%'],['KOSPI200 TR CAGR','14.66%'],['WF rolling','22.03%'],['WF expanding','24.01%']]},
-        {title:'미국 ETF 백테스트 사례',description:'2012.05~2026.05 미국 1배 ETF 17개를 대상으로 한 전략의 전체 기간 CAGR 21.50%(원화 환산 SPY 17.08%), 최대낙폭 -21.82%. Walk-Forward OOS CAGR은 Rolling 23.84%, Expanding 19.10%(동일 평가기간 SPY 17.21%).',src:'assets/us_etf_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/us_etf_case.png',reportId:'us',kind:'chart',altMetrics:[['전략 CAGR','21.50%'],['SPY CAGR','17.08%'],['WF Rolling','23.84%'],['WF Expanding','19.10%']]},
-        {title:'BTC 현물 백테스트 사례',description:'2019.09~2026.10 과거 분석의 연평균 수익률 80.03%(BTC 보유 38.90%). Walk-Forward OOS CAGR은 Rolling 35.53%, Expanding 40.72%(동일 평가기간 BTC 보유 17.47%).',src:'assets/btc_spot_case.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/btc_spot_case.png',reportId:'btc',kind:'chart',altMetrics:[['전략 CAGR','80.03%'],['BTC 보유 CAGR','38.90%'],['WF Rolling','35.53%'],['WF Expanding','40.72%']]},
-        {title:'알트코인 선물 롱·숏 백테스트 사례',description:'2020.01~2026.10, 거래대금과 최근 수익률을 기준으로 나눈 9개 그룹의 롱·숏 72개 조합을 비교. 누적수익률 1위 조합의 CAGR 40.88%, 최대낙폭 -35.05%. 비교 기준 BTC 보유 CAGR 42.55%.',src:'assets/alt_futures_case_preview.png',source:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/assets/alt_futures_case_preview.png',reportId:'futures',kind:'chart',altMetrics:[['사례 CAGR','40.88%'],['BTC 보유 CAGR','42.55%'],['최대낙폭','-35.05%'],['비교 조합','72개']]}
+      links:[{label:'GitHub 저장소',url:'https://github.com/Choe-Useong/quant-trading-system'},{label:'백테스트·검증 보고서',url:'#/projects/quant/reports'},{label:'AI 협업 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/ai_collaboration.md'}],
+      architecture:{title:'시스템 구성',src:'assets/system_architecture.png'},
+      cases:[
+        {market:'국내 주식',title:'업종 내 순위 모멘텀',rows:[['대상','KOSPI 시가총액 상위 100개'],['비교','16개 조합 · KOSPI200 TR'],['검증','Walk-Forward · SPA · PBO']],url:'#/projects/quant/report/kr'},
+        {market:'미국 ETF',title:'상대·절대 모멘텀',rows:[['대상','1배 ETF 17개'],['비교','36개 조합 · 원화 환산 SPY'],['검증','Walk-Forward · SPA · PBO']],url:'#/projects/quant/report/us'},
+        {market:'BTC 현물',title:'이동평균·변동성 조건',rows:[['대상','KRW-BTC'],['비교','27개 조합 · BTC 보유'],['검증','Walk-Forward · SPA · PBO']],url:'#/projects/quant/report/btc'},
+        {market:'알트코인 선물',title:'거래대금·수익률 그룹 롱·숏',rows:[['대상','USDT 무기한 선물'],['비교','72개 조합 · BTC 보유'],['검증','조합 비교만 수행']],url:'#/projects/quant/report/futures'}
       ],
-      processTitle:'정량 투자전략 연구·검증·운영 과정',
-      processSummary:'시장 데이터 준비부터 전략 설계, 백테스트·통계적 검증, 주문·계좌 관리까지 주요 기능과 처리 절차',
+      workflow:{title:'백테스트 작업 흐름',description:'사용자가 요청하고 승인하면 AI 에이전트가 시스템을 실행해 결과를 점검·보고',src:'assets/system_request_flow.png'},
+      moreLinks:[{label:'기능 목록',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md'},{label:'시스템 사용·운영 방식',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/system_operations.md'},{label:'데이터 편향과 미래 정보 처리',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/data_bias_and_lookahead.md'},{label:INVESTMENT_REPORT.label,url:INVESTMENT_REPORT.url}],
+      processTitle:'처리 과정',
+      processSummary:'데이터 수집부터 주문까지',
       processSteps:[
         ['API로 데이터 수집','국내·미국 주식과 ETF, 가상자산, 환율 등 여러 제공처의 가격·거래 자료 수집'],
         ['원천 데이터 저장','수집한 자료를 원본 기준으로 보관하고, 연구와 실거래에서 함께 쓸 데이터 구성'],
@@ -427,8 +423,8 @@ const PORTFOLIO = {
         ['전략 설계·계산','종목 선정 기준·매매 신호·위험 필터를 조합해 목표 투자 비중 산출'],
         ['백테스트·검증','과거 수익률·손실폭 분석과 기간 분리 검증, 통계적 방법으로 과최적화 가능성 점검'],
         ['주문·계좌 관리','실제 보유량과 목표 비중을 비교해 주문 계획, 체결 확인 및 계좌 상태 기록']
-      ],
-      note:'시장별 수익률은 개별 전략의 과거 백테스트 사례이며 시스템 전체 성과가 아님. 미국 ETF 비교 기준은 원화 환산 SPY(S&P 500 추종 ETF). 알트코인 선물은 72개 롱·숏 조합의 누적수익률 1위 사례이며, 다른 3개 시장과 달리 Walk-Forward 검증 수치를 표시하지 않음'
+      ]
+
     },
     {
       id:'dart',hidden:true,title:'DART 재무데이터 기반 팩터투자 프레임워크',short:'기업별 공시자료 표준화, 주가 데이터 결합 및 투자지표·성과 계산',date:'2025.08 — 2025.11',affiliation:'개인 프로젝트',
