@@ -54,7 +54,9 @@
 @media(prefers-reduced-motion:reduce){.page-enter,.motion-card{animation:none!important}}
 
 /* v6: unambiguous return/home controls, full-width research summary */
-.page-navigation{display:flex;align-items:center;gap:12px;margin-top:27px}
+/* 스크롤해도 화면 위에 남는 이동 버튼. 배경은 화면 너비 전체로 넓힘 */
+.page-navigation{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;margin-top:17px;padding:10px 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+html{scroll-padding-top:76px}
 .page-navigation .nav-back,.page-navigation .nav-home{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;letter-spacing:-.025em;transition:background .16s,border-color .16s,transform .16s}
 .page-navigation .nav-back{color:#203a50;background:#fff;border:1px solid #b9cbd9}
 .page-navigation .nav-back:hover{background:#eaf1f7;border-color:#7297b5}
@@ -66,18 +68,9 @@
 .abstract-side .overline{margin:0 0 12px;font-size:12px;letter-spacing:.12em}
 .abstract-side h2{font-size:21px;letter-spacing:-.05em;margin:0}
 .abstract-panel p{max-width:790px;margin:0;color:#465c6c;font-size:14px;line-height:1.95;word-break:keep-all}
-@media(max-width:700px){.page-navigation{margin-top:18px;gap:9px}.page-navigation .nav-back,.page-navigation .nav-home{flex:1;padding:11px 12px;font-size:13px}.page-navigation+.breadcrumb{padding:17px 0 13px}.abstract-panel{grid-template-columns:1fr;gap:16px;padding:24px 22px}.abstract-side .overline{margin-bottom:8px}.abstract-side h2{font-size:19px}.abstract-panel p{font-size:13px;line-height:1.9}.page-navigation+.breadcrumb{display:none}}
+@media(max-width:700px){.page-navigation{margin-top:8px;gap:9px}.page-navigation .nav-back,.page-navigation .nav-home{flex:1;padding:11px 12px;font-size:13px}.page-navigation+.breadcrumb{padding:17px 0 13px}.abstract-panel{grid-template-columns:1fr;gap:16px;padding:24px 22px}.abstract-side .overline{margin-bottom:8px}.abstract-side h2{font-size:19px}.abstract-panel p{font-size:13px;line-height:1.9}.page-navigation+.breadcrumb{display:none}}
 @media(prefers-reduced-motion:reduce){.page-navigation .nav-back,.page-navigation .nav-home{transition:none!important}}
 
-/* v7: duplicate explicit navigation at the bottom of every non-home page */
-.page-navigation--bottom{
-  margin-top:54px;
-  padding-top:27px;
-  border-top:1px solid var(--line);
-}
-@media(max-width:700px){
-  .page-navigation--bottom{margin-top:40px;padding-top:22px}
-}
 
 /* v8: subtle editorial emphasis for personal / representative projects */
 .category-card--recommended{border-color:#94b4d0;background:linear-gradient(160deg,#fff 62%,#f2f7fb 100%);box-shadow:0 7px 22px rgba(35,75,108,.045)}

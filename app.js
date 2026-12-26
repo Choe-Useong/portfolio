@@ -14,29 +14,13 @@
   };
   function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function wrap(type,id){return `#/${type}/${id}`;}
-  function navigationControls(fallback, placement){
-    const label=placement==='bottom'?'하단 이동':'상단 이동';
-    const cls=placement==='bottom'?'page-navigation page-navigation--bottom':'page-navigation';
-    return `<nav class="${cls}" aria-label="${label}"><button type="button" class="nav-back" data-go-back data-fallback="${esc(fallback)}"><span aria-hidden="true">←</span> 뒤로가기</button><a class="nav-home" href="#/"><span aria-hidden="true">⌂</span> 홈으로</a></nav>`;
+  function navigationControls(fallback){
+    return `<nav class="page-navigation" aria-label="페이지 이동"><button type="button" class="nav-back" data-go-back data-fallback="${esc(fallback)}"><span aria-hidden="true">←</span> 뒤로가기</button><a class="nav-home" href="#/"><span aria-hidden="true">⌂</span> 홈으로</a></nav>`;
   }
   function breadcrumb(items){
     const fallback=[...items].reverse().find(x=>x.href)?.href || '#/';
     const crumbs=items.map((x,i)=>`${i?'<span class="sep" aria-hidden="true">/</span>':''}${x.href?`<a href="${esc(x.href)}">${esc(x.text)}</a>`:`<span aria-current="page">${esc(x.text)}</span>`}`).join('');
-    return `${navigationControls(fallback,'top')}<div class="breadcrumb" aria-label="현재 위치">${crumbs}</div>`;
-  }
-  function bottomNavigation(tokens){
-    if(!tokens.length)return '';
-    let fallback='#/';
-    if(tokens[0]==='awards'){
-      fallback=tokens.length>=3?'#/awards/recognition':(tokens.length===2?'#/awards':'#/');
-    }else if(tokens[0]==='projects'&&tokens[1]==='quant'&&tokens[2]==='report'){
-      fallback='#/projects/quant/reports';
-    }else if(tokens[0]==='projects'&&tokens[1]==='quant'&&tokens[2]==='reports'){
-      fallback='#/projects/quant';
-    }else if((tokens[0]==='projects'||tokens[0]==='research')&&tokens.length>=2){
-      fallback='#/'+tokens[0];
-    }
-    return navigationControls(fallback,'bottom');
+    return `${navigationControls(fallback)}<div class="breadcrumb" aria-label="현재 위치">${crumbs}</div>`;
   }
   function home(){
     const cards=Object.entries(categories).map(([key,c],i)=>`<a class="category-card motion-card ${key==='projects'?'category-card--recommended':''}" style="--stagger:${i}" href="#/${key}" aria-label="${esc(c.label)} 목록 보기"><div class="card-number"><span>${c.number} / ${c.eng}</span>${key==='projects'?'<span class="recommend-mark">추천</span>':'<span aria-hidden="true">↗</span>'}</div><div class="category-icon">${iconMarkup[c.icon]}</div><h3>${esc(c.label)}</h3><p>${esc(c.summary)}</p><div class="card-bottom"><span>${esc(c.count)}</span><span class="round-arrow" aria-hidden="true">→</span></div></a>`).join('');
@@ -130,7 +114,7 @@
     else if(tokens.length===4 && tokens[0]==='projects' && tokens[1]==='quant' && tokens[2]==='report'){navKey='projects';page=reportDetailPage(tokens[3]);title='백테스트 상세 보고서 · 최우성';}
     else if(tokens.length===2 && categories[tokens[0]] && tokens[0]!=='awards'){navKey=tokens[0];page=detail(navKey,tokens[1]);const it=categories[navKey].data.find(x=>x.id===tokens[1]);title=it?`${it.title} · 최우성`:title;}
     else {page=notFound();}
-    main.innerHTML=page+bottomNavigation(tokens);main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');document.title=title;
+    main.innerHTML=page;main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');document.title=title;
     document.querySelectorAll('[data-nav]').forEach(link=>{if(link.dataset.nav===navKey)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
     window.scrollTo({top:0,behavior:'instant'});
   }
