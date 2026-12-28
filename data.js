@@ -386,19 +386,69 @@ const PORTFOLIO = {
     "sourceAnchor": "strategy-alt-futures"
   }
 ],
+  indexWork: {
+    title:'지수 개발',
+    subtitle:'코스피 시가총액 상위 200종목 대상 지수 2개',
+    period:'2016-06-30 ~ 2026-12-24 · 배당 포함 · 거래비용 제외',
+    metricsNote:'선택한 구간의 첫날을 1,000으로 맞춰 계산. 연수익률은 달력일 기준, 연변동성은 일별 수익률 표준편차 × √252. 상한 지수는 원래 2014-03-31 기준이라 방법론 문서의 수치와 다름. 과거 한 구간의 결과',
+    annualNote:'2016년은 6월 30일부터, 2026년은 12월 24일까지',
+    rules:[
+      ['상한 지수','시가총액 상위 200종목, 종목당 15% 상한, 분기 변경(3·6·9·12월 마지막 거래일, 선정은 5거래일 전). 180위 안에 든 종목은 220위 밖으로 밀릴 때까지 유지'],
+      ['가치 지수','상한 지수 200종목 중 금융사 제외, BP·EP 백분위 평균 상위 절반, 종목당 15% 상한, 분기 변경'],
+      ['공통','시가총액 가중, 총수익(현금배당 재투자), 상장 80일 미만 종목 제외(상위 50위 예외), 리츠·인프라·우선주 제외']
+    ],
+    workGroups:[
+      {title:'상한 지수 · 규칙 설계',items:[
+        ['상한 수준','15% 상한을 정한 뒤 5·10·20·25%, 동일가중과 비교'],
+        ['유지 규칙','180위 안에 든 종목은 220위 밖으로 밀릴 때까지 유지. 상장 기간·리츠 제외와 함께 넣어 분기당 신규 편입 9.6개에서 5.9개로'],
+        ['기업 변동','분할·합병·거래정지 처리 규칙을 정하고, 담고 있던 종목의 사례 64건(인적분할 35, 합병 소멸 21, 재개 8)을 공시에서 찾아 영향 측정. 반영하지 못한 몫은 12.7년 동안 지수값 +0.90%']
+      ]},
+      {title:'가치 지수 · 재무 자료 처리',items:[
+        ['지배주주 순이익·자본','표준 항목이 없거나 회사가 따로 만든 항목으로 적은 공시에서 지배주주 몫을 찾아냄. 못 찾은 값은 대체값 없이 비움'],
+        ['공시 시점','정정 공시는 접수 다음 날부터 반영해 당시 알 수 있던 값만 사용'],
+        ['주식 수','자기주식 제외, 같은 회사 상장 우선주 포함'],
+        ['금융사 판별','거래소가 사업 지주회사를 기타금융으로 분류해 생긴 문제를 찾고, 산업분류 코드로 판별 규칙을 만듦']
+      ]}
+    ],
+    capEffect:{
+      title:'상한 효과',
+      note:'2014-03-31 ~ 2026-12-22, 같은 200종목을 상한 없이 담은 지수와 비교. 두 종목은 삼성전자·SK하이닉스',
+      head:['항목','상한 없음','상한 15%'],
+      rows:[['정기 변경 직후 두 종목 합(최대)','57.3%','30.0%'],['2018~20년 하락','-40.8%','-43.4%'],['2026년 6~11월 하락','-49.0%','-43.5%'],['연수익률','10.5%','10.4%'],['추적오차(상한 없음 대비)','-','3.7%']]
+    },
+    validation:[
+      ['SQL 재계산','백테스트와 별도로 SQL로 다시 계산. 상한 지수 3,123일 지수값 일치, 가치 지수 정기 변경 42번 구성종목·비중 일치. 가치 지수는 첫 비교의 2.0% 차이에서 설정 오류를 찾아 수정'],
+      ['거래소 지수 재현','같은 상한 계산으로 코스피 200 비중상한 지수 재현. 상한을 직전 3개월 평균 시가총액으로 정할 때 연 추적오차 0.34~0.38%. 평균 방식은 12가지 비교 후 선택'],
+      ['독립 재구현','기존 코드를 보지 않은 별도 AI가 규칙 문서와 원자료만으로 상한 지수 재구현. 차이 0.08%'],
+      ['가격 자료','보통주 전체로 만든 코스피와 공식 코스피의 연 추적오차 0.11%']
+    ],
+    validationNote:'SQL 비교는 거래정지 매매 규칙 제외. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
+    methodLinks:[
+      {label:'상한 지수 방법론',url:'#/projects/quant/index/method/cap'},
+      {label:'가치 지수 방법론',url:'#/projects/quant/index/method/value'}
+    ],
+    links:[
+      {label:'GitHub 지수 폴더',url:'https://github.com/Choe-Useong/quant-trading-system/tree/main/notes/portfolio/index'},
+      {label:'상한 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/index_check.sql'},
+      {label:'가치 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/value_check.sql'},
+      {label:'SQL 비교 실행',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_index_check.py'},
+      {label:'상한 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_cap15_v2.json'},
+      {label:'가치 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_value_cap15_v2.json'}
+    ]
+  },
   projects: [
     {
       id:'quant', featured:true, title:'퀀트 리서치·자동매매 시스템', short:'정량 투자전략 연구·백테스트 검증 및 주문 자동화 기능 구현', date:'2026.03 — 현재', affiliation:'개인 프로젝트',
-      intro:'데이터 수집부터 전략 계산, 백테스트, 실제 주문까지 하나로 이은 개인 투자 시스템',
+      children:[{title:'지수 개발',short:'코스피 상위 200 상한 지수와 가치 지수, SQL 재계산으로 검증',url:'#/projects/quant/index'}],
       skills:['Python','금융 데이터 처리','백테스트','통계적 검증','투자전략 구현','주문·계좌 관리','AI 코딩 에이전트 활용'],
       links:[{label:'GitHub 저장소',url:'https://github.com/Choe-Useong/quant-trading-system'},{label:'백테스트·검증 보고서',url:'#/projects/quant/reports'}],
-      keyPoint:'백테스트에 쓴 설정과 계산 코드를 실제 주문에도 그대로 사용',
       architecture:{title:'시스템 구성',src:'assets/system_architecture.png?v=20261224'},
       cases:[
         {market:'국내 주식',title:'업종 내 순위 모멘텀',text:'같은 업종 안에서 순위가 높은 종목을 매월 다시 선정',url:'#/projects/quant/report/kr'},
         {market:'미국 ETF',title:'상대·절대 모멘텀',text:'ETF 17개 중 순위와 추세 조건을 통과한 최대 2개에 투자',url:'#/projects/quant/report/us'},
         {market:'BTC 현물',title:'이동평균·변동성 조건',text:'단기 평균이 장기 평균보다 높고 변동성이 기준 이하일 때만 보유',url:'#/projects/quant/report/btc'},
-        {market:'알트코인 선물',title:'거래대금·수익률 그룹 롱·숏',text:'두 기준으로 나눈 그룹을 짝지어 72개 조합 비교',url:'#/projects/quant/report/futures'}
+        {market:'알트코인 선물',title:'거래대금·수익률 그룹 롱·숏',text:'두 기준으로 나눈 그룹을 짝지어 72개 조합 비교',url:'#/projects/quant/report/futures'},
+        {market:'지수 개발',title:'코스피 상위 200 상한·가치 지수',text:'시스템의 데이터와 백테스트 엔진으로 만든 지수 2개, SQL 재계산으로 검증',url:'#/projects/quant/index',more:'지수 페이지'}
       ],
       parts:[
         {title:'데이터',summary:'여러 곳의 자료를 모아 같은 형식으로 정리',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/feature_inventory.md#1-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%88%98%EC%A7%91%EA%B3%BC-%EC%A4%80%EB%B9%84',items:[
