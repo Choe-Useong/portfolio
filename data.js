@@ -390,15 +390,15 @@ const PORTFOLIO = {
     title:'지수 개발',
     subtitle:'코스피 시가총액 상위 200종목 대상 지수 2개',
     period:'2016-06-30 ~ 2026-12-24 · 배당 포함 · 거래비용 제외',
-    metricsNote:'선택한 구간의 첫날을 1,000으로 맞춰 계산. 연수익률은 달력일 기준, 연변동성은 일별 수익률 표준편차 × √252. 상한 지수는 원래 2014-03-31 기준이라 방법론 문서의 수치와 다름. 과거 한 구간의 결과',
+    metricsNote:'선택한 구간의 첫날을 1,000으로 맞춰 계산. 연수익률은 달력일 기준, 연변동성은 일별 수익률 표준편차 × √252. 비중상한 지수는 원래 2014-03-31 기준이라 방법론 문서의 수치와 다름. 과거 한 구간의 결과',
     annualNote:'2016년은 6월 30일부터, 2026년은 12월 24일까지',
     rules:[
-      ['상한 지수','시가총액 상위 200종목, 종목당 15% 상한, 분기 변경(3·6·9·12월 마지막 거래일, 선정은 5거래일 전). 180위 안에 든 종목은 220위 밖으로 밀릴 때까지 유지'],
-      ['가치 지수','상한 지수 200종목 중 금융사 제외, BP·EP 백분위 평균 상위 절반, 종목당 15% 상한, 분기 변경'],
+      ['비중상한 지수','시가총액 상위 200종목, 종목당 15% 상한, 분기 변경(3·6·9·12월 마지막 거래일, 선정은 5거래일 전). 180위 안에 든 종목은 220위 밖으로 밀릴 때까지 유지'],
+      ['가치 지수','비중상한 지수 200종목 중 금융사 제외, BP·EP 백분위 평균 상위 절반, 종목당 15% 상한, 분기 변경'],
       ['공통','시가총액 가중, 총수익(현금배당 재투자), 상장 80일 미만 종목 제외(상위 50위 예외), 리츠·인프라·우선주 제외']
     ],
     workGroups:[
-      {title:'상한 지수 · 규칙 설계',items:[
+      {title:'비중상한 지수 · 규칙 설계',items:[
         ['상한 수준','15% 상한을 정한 뒤 5·10·20·25%, 동일가중과 비교'],
         ['유지 규칙','180위 안에 든 종목은 220위 밖으로 밀릴 때까지 유지. 상장 기간·리츠 제외와 함께 넣어 분기당 신규 편입 9.6개에서 5.9개로'],
         ['기업 변동','분할·합병·거래정지 처리 규칙을 정하고, 담고 있던 종목의 사례 64건(인적분할 35, 합병 소멸 21, 재개 8)을 공시에서 찾아 영향 측정. 반영하지 못한 몫은 12.7년 동안 지수값 +0.90%']
@@ -417,29 +417,29 @@ const PORTFOLIO = {
       rows:[['정기 변경 직후 두 종목 합(최대)','57.3%','30.0%'],['2018~20년 하락','-40.8%','-43.4%'],['2026년 6~11월 하락','-49.0%','-43.5%'],['연수익률','10.5%','10.4%'],['추적오차(상한 없음 대비)','-','3.7%']]
     },
     validation:[
-      ['SQL 재계산','백테스트와 별도로 SQL로 다시 계산. 상한 지수 3,123일 지수값 일치, 가치 지수 정기 변경 42번 구성종목·비중 일치. 가치 지수는 첫 비교의 2.0% 차이에서 설정 오류를 찾아 수정'],
+      ['SQL 재계산','백테스트와 별도로 SQL로 다시 계산. 비중상한 지수 3,123일 지수값 일치, 가치 지수 정기 변경 42번 구성종목·비중 일치. 가치 지수는 첫 비교의 2.0% 차이에서 설정 오류를 찾아 수정'],
       ['거래소 지수 재현','같은 상한 계산으로 코스피 200 비중상한 지수 재현. 상한을 직전 3개월 평균 시가총액으로 정할 때 연 추적오차 0.34~0.38%. 평균 방식은 12가지 비교 후 선택'],
-      ['독립 재구현','기존 코드를 보지 않은 별도 AI가 규칙 문서와 원자료만으로 상한 지수 재구현. 차이 0.08%'],
+      ['독립 재구현','기존 코드를 보지 않은 별도 AI가 규칙 문서와 원자료만으로 비중상한 지수 재구현. 차이 0.08%'],
       ['가격 자료','보통주 전체로 만든 코스피와 공식 코스피의 연 추적오차 0.11%']
     ],
     validationNote:'SQL 비교는 거래정지 매매 규칙 제외. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
     methodLinks:[
-      {label:'상한 지수 방법론',url:'#/projects/quant/index/method/cap'},
+      {label:'비중상한 지수 방법론',url:'#/projects/quant/index/method/cap'},
       {label:'가치 지수 방법론',url:'#/projects/quant/index/method/value'}
     ],
     links:[
       {label:'GitHub 지수 폴더',url:'https://github.com/Choe-Useong/quant-trading-system/tree/main/notes/portfolio/index'},
-      {label:'상한 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/index_check.sql'},
+      {label:'비중상한 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/index_check.sql'},
       {label:'가치 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/value_check.sql'},
       {label:'SQL 비교 실행',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_index_check.py'},
-      {label:'상한 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_cap15_v2.json'},
+      {label:'비중상한 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_cap15_v2.json'},
       {label:'가치 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_value_cap15_v2.json'}
     ]
   },
   projects: [
     {
       id:'quant', featured:true, title:'퀀트 리서치·자동매매 시스템', short:'정량 투자전략 연구·백테스트 검증 및 주문 자동화 기능 구현', date:'2026.03 — 현재', affiliation:'개인 프로젝트',
-      children:[{title:'지수 개발',short:'코스피 상위 200 상한 지수와 가치 지수, SQL 재계산으로 검증',url:'#/projects/quant/index'}],
+      children:[{title:'지수 개발',short:'코스피 상위 200 비중상한 지수와 가치 지수, SQL 재계산으로 검증',url:'#/projects/quant/index'}],
       skills:['Python','금융 데이터 처리','백테스트','통계적 검증','투자전략 구현','주문·계좌 관리','AI 코딩 에이전트 활용'],
       links:[{label:'GitHub 저장소',url:'https://github.com/Choe-Useong/quant-trading-system'},{label:'백테스트·검증 보고서',url:'#/projects/quant/reports'}],
       architecture:{title:'시스템 구성',src:'assets/system_architecture.png?v=20261224'},

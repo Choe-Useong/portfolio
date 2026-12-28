@@ -98,7 +98,7 @@
 }
   // Index work page: the chart is drawn here (no chart library, like the rest of the site).
   // Daily levels live in assets/index_levels.js and are loaded only when this page opens.
-  const INDEX_SERIES=[{key:'cap',name:'상한 지수',color:'#4a5a6c',width:1.8},{key:'value',name:'가치 지수',color:'#2b6cb0',width:2.4},{key:'kospi_tr',name:'코스피 총수익',color:'#a7b3be',width:1.8}];
+  const INDEX_SERIES=[{key:'cap',name:'비중상한 지수',color:'#4a5a6c',width:1.8},{key:'value',name:'가치 지수',color:'#2b6cb0',width:2.4},{key:'kospi_tr',name:'코스피 총수익',color:'#a7b3be',width:1.8}];
   const INDEX_RANGES=[{id:'all',label:'전체'},{id:'y2020',label:'2020년부터'},{id:'y2025',label:'2025년부터'},{id:'1y',label:'최근 1년'}];
   let indexState=null;
   function indexPage(){
@@ -232,8 +232,8 @@
   // Methodology pages: the full documents, converted by tools/build_index_methods.py into assets/index_methods.js.
   // Table-of-contents entries are buttons, because the hash is the page route here.
   function methodPage(kind){
-    const other=kind==='cap'?{id:'value',label:'가치 지수 방법론'}:{id:'cap',label:'상한 지수 방법론'};
-    return `${breadcrumb([{text:'홈',href:'#/'},{text:'개인 프로젝트',href:'#/projects'},{text:'퀀트 시스템',href:'#/projects/quant'},{text:'지수 개발',href:'#/projects/quant/index'},{text:kind==='cap'?'상한 지수 방법론':'가치 지수 방법론'}])}
+    const other=kind==='cap'?{id:'value',label:'가치 지수 방법론'}:{id:'cap',label:'비중상한 지수 방법론'};
+    return `${breadcrumb([{text:'홈',href:'#/'},{text:'개인 프로젝트',href:'#/projects'},{text:'퀀트 시스템',href:'#/projects/quant'},{text:'지수 개발',href:'#/projects/quant/index'},{text:kind==='cap'?'비중상한 지수 방법론':'가치 지수 방법론'}])}
     <div class="method-layout" id="method-root" data-kind="${kind}"><p class="index-loading">방법론 불러오는 중</p></div>
     <div class="report-end-links"><a href="#/projects/quant/index">← 지수 개발</a><a href="#/projects/quant/index/method/${other.id}">${esc(other.label)} →</a></div>`;
   }
@@ -260,7 +260,7 @@
     else if(tokens[0]==='awards' && tokens[1]==='certifications' && tokens.length===2){navKey='awards';page=certifications();title='자격증 · 최우성';}
     else if(tokens[0]==='awards' && tokens[1]==='recognition' && tokens.length===2){navKey='awards';page=recognition();title='수상 · 최우성';}
     else if(tokens[0]==='awards' && tokens[1]==='recognition' && tokens.length===3){navKey='awards';page=detail('awards',tokens[2]);title='수상 · 최우성';}
-    else if(tokens.length===5 && tokens[0]==='projects' && tokens[1]==='quant' && tokens[2]==='index' && tokens[3]==='method' && (tokens[4]==='cap'||tokens[4]==='value')){navKey='projects';page=methodPage(tokens[4]);title=`${tokens[4]==='cap'?'상한 지수':'가치 지수'} 방법론 · 최우성`;}
+    else if(tokens.length===5 && tokens[0]==='projects' && tokens[1]==='quant' && tokens[2]==='index' && tokens[3]==='method' && (tokens[4]==='cap'||tokens[4]==='value')){navKey='projects';page=methodPage(tokens[4]);title=`${tokens[4]==='cap'?'비중상한 지수':'가치 지수'} 방법론 · 최우성`;}
     else if(tokens.length===3 && tokens[0]==='projects' && tokens[1]==='quant' && tokens[2]==='index'){navKey='projects';page=indexPage();title=`${PORTFOLIO.indexWork.title} · 최우성`;}
     else if(tokens.length===3 && tokens[0]==='projects' && tokens[1]==='quant' && tokens[2]==='reports'){navKey='projects';page=reportIndexPage();title='백테스트·검증 보고서 · 최우성';}
     else if(tokens.length===4 && tokens[0]==='projects' && tokens[1]==='quant' && tokens[2]==='report'){navKey='projects';page=reportDetailPage(tokens[3]);title='백테스트 상세 보고서 · 최우성';}
