@@ -544,7 +544,7 @@ const PORTFOLIO = {
       ['독립 재구현','기존 코드를 보지 않은 별도 AI가 규칙 문서와 원자료만으로 비중상한 지수 재구현. 차이 0.08%'],
       ['가격 자료','보통주 전체로 만든 코스피와 공식 코스피의 연 추적오차 0.11%']
     ],
-    validationNote:'SQL 비교는 거래정지 매매 규칙 제외. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
+    validationNote:'SQL 비교에서 뺀 거래정지 매매 규칙은 별도 계산으로 확인. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
     methodLinks:[
       {label:'비중상한 지수 방법론',url:'#/projects/quant/index/method/cap'},
       {label:'가치 지수 방법론',url:'#/projects/quant/index/method/value'}
