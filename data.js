@@ -544,7 +544,7 @@ const PORTFOLIO = {
       ['독립 재구현','기존 코드를 보지 않은 별도 AI가 규칙 문서와 원자료만으로 비중상한 지수 재구현. 차이 0.08%'],
       ['가격 자료','보통주 전체로 만든 코스피와 공식 코스피의 연 추적오차 0.11%']
     ],
-    validationNote:'SQL 비교에서 뺀 거래정지 매매 규칙은 별도 계산으로 확인. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
+    validationNote:'SQL 비교에서 뺀 거래정지 매매 규칙은 별도 코드(run_halt_check.py)로 확인. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
     methodLinks:[
       {label:'비중상한 지수 방법론',url:'#/projects/quant/index/method/cap'},
       {label:'가치 지수 방법론',url:'#/projects/quant/index/method/value'}
@@ -554,6 +554,7 @@ const PORTFOLIO = {
       {label:'비중상한 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/index_check.sql'},
       {label:'가치 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/value_check.sql'},
       {label:'SQL 비교 실행',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_index_check.py'},
+      {label:'거래정지 규칙 확인',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_halt_check.py'},
       {label:'비중상한 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_cap15_v2.json'},
       {label:'가치 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_value_cap15_v2.json'}
     ]
