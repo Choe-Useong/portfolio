@@ -132,7 +132,7 @@
   function initIndexPage(){
     const ready=()=>{const d=window.INDEX_LEVELS;indexState={t:d.dates.map(x=>Date.UTC(Math.floor(x/1e4),Math.floor(x/100)%100-1,x%100)),d,range:'all',hover:null,view:null,anim:0,animating:false};drawIndex(false);drawAnnual();};
     if(window.INDEX_LEVELS){ready();return;}
-    const s=document.createElement('script');s.src='assets/index_levels.js?v=20261228';s.onload=ready;
+    const s=document.createElement('script');s.src='assets/index_levels.js?v=20270101';s.onload=ready;
     s.onerror=()=>{const el=document.getElementById('index-level-chart');if(el)el.innerHTML='<p class="index-loading">차트 자료를 불러오지 못함</p>';};
     document.head.appendChild(s);
   }
@@ -244,7 +244,7 @@
     const ready=()=>{const m=window.INDEX_METHODS[root.dataset.kind];
       root.innerHTML=`<aside class="method-toc" aria-label="목차"><div class="overline">CONTENTS</div>${m.toc.map(x=>`<button type="button" data-method-goto="${esc(x.id)}">${esc(x.label)}</button>`).join('')}</aside><article class="method-body"><header class="report-header"><span class="eyebrow">METHODOLOGY</span><h1>${esc(m.title)}</h1></header>${m.html}</article>`;};
     if(window.INDEX_METHODS){ready();return;}
-    const s=document.createElement('script');s.src='assets/index_methods.js?v=20261228';s.onload=ready;
+    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270101';s.onload=ready;
     s.onerror=()=>{root.innerHTML='<p class="index-loading">방법론을 불러오지 못함</p>';};document.head.appendChild(s);
   }
   document.addEventListener('click',event=>{const b=event.target.closest('[data-method-goto]');if(!b)return;document.getElementById(b.dataset.methodGoto)?.scrollIntoView({behavior:'smooth',block:'start'});});

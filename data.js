@@ -511,7 +511,7 @@ const PORTFOLIO = {
   indexWork: {
     title:'지수 개발',
     subtitle:'코스피 시가총액 상위 200종목 대상 지수 2개',
-    period:'2016-06-30 ~ 2026-12-24 · 배당 포함 · 거래비용 제외',
+    period:'2016-06-30 ~ 2026-12-24 · 배당과 분할·합병 반영 · 거래비용 제외',
     metricsNote:'선택한 구간의 첫날을 1,000으로 맞춰 계산. 연수익률은 달력일 기준, 연변동성은 일별 수익률 표준편차 × √252. 비중상한 지수는 원래 2014-03-31 기준이라 방법론 문서의 수치와 다름',
     annualNote:'2016년은 6월 30일부터, 2026년은 12월 24일까지',
     rules:[
@@ -523,7 +523,7 @@ const PORTFOLIO = {
       {title:'비중상한 지수 · 규칙 설계',items:[
         ['상한 수준','15% 상한을 정한 뒤 5·10·20·25%, 동일가중과 비교'],
         ['유지 규칙','180위 안에 든 종목은 220위 밖으로 밀릴 때까지 유지. 상장 기간·리츠 제외와 함께 넣어 분기당 신규 편입 9.6개에서 5.9개로'],
-        ['기업 변동','분할·합병·거래정지 처리 규칙을 정하고, 담고 있던 종목의 사례 64건(인적분할 35, 합병 소멸 21, 재개 8)을 공시에서 찾아 영향 측정. 반영하지 못한 몫은 12.7년 동안 지수값 +0.90%']
+        ['기업 변동','분할·합병·거래정지 처리 규칙을 정하고, 담고 있던 종목의 사례 56건(인적분할 35, 합병 소멸 21)을 공시에서 찾아 반영(합병은 공시 교환비율, 인적분할은 대부분 정지 전후 상장주식수 비율). 백테스트 프로그램에 승계 기능이 없어 별도 코드로 산출. 반영 전보다 12.7년 동안 지수값 +0.76%']
       ]},
       {title:'가치 지수 · 재무 자료 처리',items:[
         ['지배주주 순이익·자본','표준 항목이 없거나 회사가 따로 만든 항목으로 적은 공시에서 지배주주 몫을 찾아냄. 못 찾은 값은 대체값 없이 비움'],
@@ -536,15 +536,16 @@ const PORTFOLIO = {
       title:'상한 효과',
       note:'2014-03-31 ~ 2026-12-22, 같은 200종목을 상한 없이 담은 지수와 비교. 두 종목은 삼성전자·SK하이닉스',
       head:['항목','상한 없음','상한 15%'],
-      rows:[['정기 변경 직후 두 종목 합(최대)','57.3%','30.0%'],['2018~20년 하락','-40.8%','-43.4%'],['2026년 6~11월 하락','-49.0%','-43.5%'],['연수익률','10.5%','10.4%'],['추적오차(상한 없음 대비)','-','3.7%']]
+      rows:[['정기 변경 직후 두 종목 합(최대)','57.3%','30.0%'],['2018~20년 하락','-40.9%','-43.5%'],['2026년 6~11월 하락','-49.0%','-43.5%'],['연수익률','10.5%','10.5%'],['추적오차(상한 없음 대비)','-','3.7%']]
     },
     validation:[
       ['SQL 재계산','백테스트와 별도로 SQL로 다시 계산. 비중상한 지수 3,123일 지수값 일치, 가치 지수 정기 변경 42번 구성종목·비중 일치. 가치 지수는 첫 비교의 2.0% 차이에서 설정 오류를 찾아 수정'],
       ['거래소 지수 재현','같은 상한 계산으로 코스피 200 비중상한 지수 재현. 상한을 직전 3개월 평균 시가총액으로 정할 때 연 추적오차 0.34~0.38%. 평균 방식은 12가지 비교 후 선택. 남은 오차 대부분은 비교용 구성종목 자료(정기 변경 사이 편입 누락, 2014~15년 ETF 일부 보유)에서 발생. 해당 구간을 빼면 0.15~0.18%'],
       ['독립 재구현','기존 코드를 보지 않은 별도 AI가 규칙 문서와 원자료만으로 비중상한 지수 재구현. 차이 0.08%'],
+      ['분할·합병','백테스트 프로그램이 처리하지 못하는 인적분할·합병 56건을 별도 코드로 반영. 규칙과 사례 목록만 받은 별도 AI의 코드와 두 지수 모두 모든 날 일치'],
       ['가격 자료','보통주 전체로 만든 코스피와 공식 코스피의 연 추적오차 0.11%']
     ],
-    validationNote:'SQL 비교에서 뺀 거래정지 매매 규칙은 별도 코드(run_halt_check.py)로 확인. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
+    validationNote:'SQL 비교에서 뺀 거래정지 매매 규칙과 분할·합병은 별도 코드(run_halt_check.py)로 적용. 가치 지수의 회사 유통 시가총액은 계산된 값을 입력으로 사용',
     methodLinks:[
       {label:'비중상한 지수 방법론',url:'#/projects/quant/index/method/cap'},
       {label:'가치 지수 방법론',url:'#/projects/quant/index/method/value'}
@@ -554,7 +555,8 @@ const PORTFOLIO = {
       {label:'비중상한 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/index_check.sql'},
       {label:'가치 지수 SQL',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/value_check.sql'},
       {label:'SQL 비교 실행',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_index_check.py'},
-      {label:'거래정지 규칙 확인',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_halt_check.py'},
+      {label:'지수값 산출(거래정지·분할·합병)',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/run_halt_check.py'},
+      {label:'분할·합병 사례',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/portfolio/index/corporate_events.csv'},
       {label:'비중상한 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_cap15_v2.json'},
       {label:'가치 지수 설정',url:'https://github.com/Choe-Useong/quant-trading-system/blob/main/configs/stocks/grid_kr_index_kospi_top200_value_cap15_v2.json'}
     ]
