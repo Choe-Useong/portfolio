@@ -75,7 +75,7 @@
   function reportIndexPage(){
   const reports=PORTFOLIO.quantReports||[];
   const cards=reports.map((r,i)=>`<a class="report-list-card" href="#/projects/quant/report/${esc(r.id)}"><span class="report-list-no">${String(i+1).padStart(2,'0')}</span><div><h2>${esc(r.title)}</h2><p>${esc(r.subtitle)}</p><span class="report-list-meta">${esc(r.period)} · ${esc(r.benchmarkLabel||'비교 기준')}: ${esc(r.benchmark)}</span></div><span class="report-list-arrow" aria-hidden="true">→</span></a>`).join('');
-  return `${breadcrumb([{text:'홈',href:'#/'},{text:'개인 프로젝트',href:'#/projects'},{text:'퀀트 리서치·자동매매 시스템',href:'#/projects/quant'},{text:'백테스트 보고서'}])}<header class="page-head"><span class="eyebrow">BACKTEST & VALIDATION</span><h1>백테스트·검증 보고서</h1><p>전략별 매매 조건과 과거 성과, 통계적 검증 결과를 한곳에 정리</p><div class="page-count">4개 전략 사례</div></header><section class="report-list" aria-label="전략별 백테스트 상세 보고서">${cards}</section>`;
+  return `${breadcrumb([{text:'홈',href:'#/'},{text:'개인 프로젝트',href:'#/projects'},{text:'퀀트 리서치·자동매매 시스템',href:'#/projects/quant'},{text:'백테스트 보고서'}])}<header class="page-head"><span class="eyebrow">BACKTEST & VALIDATION</span><h1>백테스트·검증 보고서</h1><p>전략별 매매 조건과 과거 성과, 통계적 검증 결과를 한곳에 정리</p><div class="page-count">${reports.length}개 전략 사례</div></header><section class="report-list" aria-label="전략별 백테스트 상세 보고서">${cards}</section>`;
 }
   function reportDetailPage(id){
   const r=(PORTFOLIO.quantReports||[]).find(x=>x.id===id);
@@ -83,6 +83,7 @@
   const strategy=r.strategy.map(([k,v])=>`<div class="report-definition-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const metrics=r.metrics.map(([k,a,b])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   const valid=r.validation.map(([k,v])=>`<div class="report-definition-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const attribution=r.attribution?`<section class="report-section"><h2>성과 요인</h2><div class="attribution-grid">${r.attribution.map(t=>`<div><h3>${esc(t.title)}</h3><div class="report-table-scroll"><table class="report-metrics"><thead><tr>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(([k,...v])=>`<tr><th scope="row">${esc(k)}</th>${v.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="report-footnote">${esc(t.note)}</p></div>`).join('')}</div></section>`:'';
   const source='https://github.com/Choe-Useong/quant-trading-system/blob/main/notes/strategy_examples.md#'+r.sourceAnchor;
   return `${breadcrumb([{text:'홈',href:'#/'},{text:'개인 프로젝트',href:'#/projects'},{text:'퀀트 시스템',href:'#/projects/quant'},{text:'백테스트 보고서',href:'#/projects/quant/reports'},{text:r.title}])}
     <article class="quant-report">
@@ -92,6 +93,7 @@
       <figure class="report-chart"><a href="${esc(r.image)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(r.title)} 그래프 크게 보기"><img src="${esc(r.image)}" alt="${esc(r.title)} 과거 성과 및 낙폭 그래프" loading="lazy"></a><figcaption>과거 백테스트 그래프 · 클릭하면 원본 크기로 보기</figcaption></figure>
       <section class="report-section"><h2>전략 조건</h2><dl class="report-definitions">${strategy}</dl></section>
       <section class="report-section"><h2>전체 기간 백테스트 성과</h2><div class="report-table-scroll"><table class="report-metrics"><thead><tr><th scope="col">지표</th><th scope="col">${esc(r.caseLabel||'전략')}</th><th scope="col">${esc(r.benchmark)}</th></tr></thead><tbody>${metrics}</tbody></table></div><p class="report-footnote">${esc(r.metricsNote)}</p></section>
+      ${attribution}
       <section class="report-section"><h2>검증</h2><dl class="report-definitions">${valid}</dl></section>
       <div class="report-end-links"><a href="#/projects/quant/reports">← 다른 전략 보고서</a><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">GitHub 연구자료 확인 ↗</a></div>
     </article>`;

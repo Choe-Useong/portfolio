@@ -289,7 +289,7 @@ html{scroll-padding-top:76px}
 .system-section>h2{font-size:21px;margin:0 0 7px;font-weight:700;letter-spacing:-.045em}
 .system-section>p{font-size:13px;color:#667b89;margin:0 0 19px;line-height:1.75}
 .system-section>.overline{margin-bottom:10px}
-.case-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .case-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;color:inherit;text-decoration:none;transition:border-color .15s}
 .case-card:hover,.case-card:focus-visible{border-color:#5b8db8}
 .case-market{font-size:12px;font-weight:700;color:#315e88}
@@ -334,3 +334,5 @@ html{scroll-padding-top:76px}
 @media (max-width:920px){.method-layout{grid-template-columns:1fr;gap:18px}.method-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;border-left:0;padding:0}.method-toc button{border:1px solid #d3dfe8;border-radius:999px;padding:5px 11px;font-size:12px;background:#fff}.method-body{font-size:14px}.method-body h2{font-size:19px}}
 .method-table tbody td{font-weight:400;color:#2b3f50}.method-toc .overline{width:100%;margin-bottom:6px}
 .index-metrics{table-layout:fixed}.index-metrics th:first-child{width:34%}.index-metrics thead th:not(:first-child),.index-annual thead th:not(:first-child){text-align:right}.index-annual{table-layout:fixed}.index-annual th:first-child{width:118px}
+.attribution-grid{display:grid;gap:28px}
+.attribution-grid h3{margin:0 0 12px;font-size:16px}
