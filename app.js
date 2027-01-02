@@ -123,7 +123,7 @@
         <h3 class="index-subhead">${esc(w.capEffect.title)}</h3><div class="report-table-scroll"><table class="report-metrics index-metrics"><thead><tr>${w.capEffect.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${w.capEffect.rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="report-footnote">${esc(w.capEffect.note)}</p></section>
       <section class="report-section"><h2>연도별 수익률</h2><div class="report-table-scroll"><table class="report-metrics index-annual" id="index-annual"></table></div><p class="report-footnote">${esc(w.annualNote)}</p></section>
       <section class="report-section"><h2>주요 작업</h2>${w.workGroups.map(g=>`<h3 class="index-subhead">${esc(g.title)}</h3><dl class="report-definitions">${defs(g.items)}</dl>`).join('')}</section>
-      <section class="report-section"><h2>검증</h2><dl class="report-definitions">${defs(w.validation)}</dl><p class="report-footnote">${esc(w.validationNote)}</p></section>
+      <section class="report-section"><h2>검증</h2><dl class="report-definitions">${defs(w.validation)}</dl></section>
       <section class="report-section"><h2>한계</h2><ul class="report-interpretation">${w.limits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
       <section class="report-section"><h2>방법론</h2><p class="report-copy">선정 규칙, 비중·상한 계산, 기업 변동 처리, 재무 자료 처리, 검증과 한계 전체</p>${methodButtons(w.methodLinks)}</section>
       <section class="report-section"><h2>코드·자료</h2>${linkButtons(w.links)}<p class="report-footnote">${esc(w.authorship)}</p></section>
