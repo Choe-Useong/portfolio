@@ -100,7 +100,7 @@
 }
   // Index work page: the chart is drawn here (no chart library, like the rest of the site).
   // Daily levels live in assets/index_levels.js and are loaded only when this page opens.
-  const INDEX_SERIES=[{key:'cap',name:'비중상한 지수',color:'#4a5a6c',width:1.8},{key:'value',name:'가치 지수',color:'#2b6cb0',width:2.4},{key:'kospi_tr',name:'코스피 총수익',color:'#a7b3be',width:1.8}];
+  const INDEX_SERIES=[{key:'cap',name:'비중상한 지수',color:'#4a5a6c',width:1.8},{key:'value',name:'가치 지수',color:'#2b6cb0',width:2.4},{key:'kospi_tr',name:'코스피 총수익(직접 산출)',color:'#a7b3be',width:1.8}];
   const INDEX_RANGES=[{id:'all',label:'전체'},{id:'y2020',label:'2020년부터'},{id:'y2025',label:'2025년부터'},{id:'1y',label:'최근 1년'}];
   let indexState=null;
   function indexPage(){
@@ -244,7 +244,7 @@
     const ready=()=>{const m=window.INDEX_METHODS[root.dataset.kind];
       root.innerHTML=`<aside class="method-toc" aria-label="목차"><div class="overline">CONTENTS</div>${m.toc.map(x=>`<button type="button" data-method-goto="${esc(x.id)}">${esc(x.label)}</button>`).join('')}</aside><article class="method-body"><header class="report-header"><span class="eyebrow">METHODOLOGY</span><h1>${esc(m.title)}</h1></header>${m.html}</article>`;};
     if(window.INDEX_METHODS){ready();return;}
-    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270101';s.onload=ready;
+    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270102';s.onload=ready;
     s.onerror=()=>{root.innerHTML='<p class="index-loading">방법론을 불러오지 못함</p>';};document.head.appendChild(s);
   }
   document.addEventListener('click',event=>{const b=event.target.closest('[data-method-goto]');if(!b)return;document.getElementById(b.dataset.methodGoto)?.scrollIntoView({behavior:'smooth',block:'start'});});
