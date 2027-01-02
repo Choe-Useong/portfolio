@@ -110,7 +110,7 @@
     const buttons=INDEX_RANGES.map(r=>`<button type="button" class="index-range" data-index-range="${r.id}" aria-pressed="${r.id==='all'}">${esc(r.label)}</button>`).join('');
     return `${breadcrumb([{text:'홈',href:'#/'},{text:'개인 프로젝트',href:'#/projects'},{text:'퀀트 시스템',href:'#/projects/quant'},{text:w.title}])}
     <article class="quant-report index-report">
-      <header class="report-header"><span class="eyebrow">INDEX DEVELOPMENT</span><h1>${esc(w.title)}</h1><p class="report-subtitle">${esc(w.subtitle)}</p><div class="report-date">${esc(w.period)}</div><p class="report-footnote">${esc(w.authorship)}</p></header>
+      <header class="report-header"><span class="eyebrow">INDEX DEVELOPMENT</span><h1>${esc(w.title)}</h1><p class="report-subtitle">${esc(w.subtitle)}</p><div class="report-date">${esc(w.period)}</div></header>
       <section class="report-section"><h2>규칙</h2><dl class="report-definitions">${defs(w.rules)}</dl></section>
       <section class="report-section index-chart-section" aria-label="지수 추이">
         <div class="index-toolbar"><div class="index-legend">${legend}</div><div class="index-ranges" role="group" aria-label="기간 선택">${buttons}</div></div>
@@ -126,7 +126,7 @@
       <section class="report-section"><h2>검증</h2><dl class="report-definitions">${defs(w.validation)}</dl><p class="report-footnote">${esc(w.validationNote)}</p></section>
       <section class="report-section"><h2>한계</h2><ul class="report-interpretation">${w.limits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
       <section class="report-section"><h2>방법론</h2><p class="report-copy">선정 규칙, 비중·상한 계산, 기업 변동 처리, 재무 자료 처리, 검증과 한계 전체</p>${methodButtons(w.methodLinks)}</section>
-      <section class="report-section"><h2>코드·자료</h2>${linkButtons(w.links)}</section>
+      <section class="report-section"><h2>코드·자료</h2>${linkButtons(w.links)}<p class="report-footnote">${esc(w.authorship)}</p></section>
       <div class="report-end-links"><a href="#/projects/quant">← 퀀트 시스템</a><a href="#/projects/quant/index/method/cap">비중상한 지수 방법론 →</a><a href="#/projects/quant/index/method/value">가치 지수 방법론 →</a></div>
     </article>`;
   }
@@ -245,7 +245,7 @@
     const ready=()=>{const m=window.INDEX_METHODS[root.dataset.kind];
       root.innerHTML=`<aside class="method-toc" aria-label="목차"><div class="overline">CONTENTS</div>${m.toc.map(x=>`<button type="button" data-method-goto="${esc(x.id)}">${esc(x.label)}</button>`).join('')}</aside><article class="method-body"><header class="report-header"><span class="eyebrow">METHODOLOGY</span><h1>${esc(m.title)}</h1></header>${m.html}</article>`;};
     if(window.INDEX_METHODS){ready();return;}
-    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270102d';s.onload=ready;
+    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270102e';s.onload=ready;
     s.onerror=()=>{root.innerHTML='<p class="index-loading">방법론을 불러오지 못함</p>';};document.head.appendChild(s);
   }
   document.addEventListener('click',event=>{const b=event.target.closest('[data-method-goto]');if(!b)return;document.getElementById(b.dataset.methodGoto)?.scrollIntoView({behavior:'smooth',block:'start'});});
