@@ -245,7 +245,7 @@
     const ready=()=>{const m=window.INDEX_METHODS[root.dataset.kind];
       root.innerHTML=`<aside class="method-toc" aria-label="목차"><div class="overline">CONTENTS</div>${m.toc.map(x=>`<button type="button" data-method-goto="${esc(x.id)}">${esc(x.label)}</button>`).join('')}</aside><article class="method-body"><header class="report-header"><span class="eyebrow">METHODOLOGY</span><h1>${esc(m.title)}</h1></header>${m.html}</article>`;};
     if(window.INDEX_METHODS){ready();return;}
-    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270102c';s.onload=ready;
+    const s=document.createElement('script');s.src='assets/index_methods.js?v=20270102d';s.onload=ready;
     s.onerror=()=>{root.innerHTML='<p class="index-loading">방법론을 불러오지 못함</p>';};document.head.appendChild(s);
   }
   document.addEventListener('click',event=>{const b=event.target.closest('[data-method-goto]');if(!b)return;document.getElementById(b.dataset.methodGoto)?.scrollIntoView({behavior:'smooth',block:'start'});});
